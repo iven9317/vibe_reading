@@ -113,7 +113,7 @@ PYTHONPATH=. uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 |--------|------|--------|
 | `OPENAI_API_KEY` | OpenAI API 密钥（必填） | - |
 | `OPENAI_API_BASE` | API 基础地址 | https://api.openai.com/v1 |
-| `OPENAI_MODEL` | 使用的模型 | gpt-4o |
+| `OPENAI_MODEL` | 使用的模型 | gpt-4o-mini |
 | `WHISPER_MODEL` | Whisper 模型大小 | base |
 | `MAX_FILE_SIZE_MB` | 最大文件大小（MB） | 500 |
 | `CHUNK_SIZE` | 文本块大小 | 4000 |
