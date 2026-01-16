@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习资料解析工具</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Mermaid for mindmap rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <!-- Marked for markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 页头 -->
+        <header class="header">
+            <h1>学习资料解析与学习成果生成工具</h1>
+            <p class="subtitle">上传学习资料，自动生成结构化学习笔记和思维导图</p>
+        </header>
+
+        <!-- 上传区域 -->
+        <section class="upload-section">
+            <div class="upload-tabs">
+                <button class="tab-btn active" data-tab="file">上传文件</button>
+                <button class="tab-btn" data-tab="youtube">YouTube 链接</button>
+            </div>
+
+            <!-- 文件上传 -->
+            <div class="tab-content active" id="file-tab">
+                <div class="upload-area" id="drop-zone">
+                    <div class="upload-icon">📄</div>
+                    <p class="upload-text">拖拽文件到此处，或点击选择文件</p>
+                    <p class="upload-hint">支持格式：PDF、Word、TXT、MD、MP4、MP3 等</p>
+                    <input type="file" id="file-input" hidden
+                           accept=".pdf,.doc,.docx,.txt,.md,.mp4,.mov,.mkv,.avi,.webm,.mp3,.wav,.m4a">
+                </div>
+            </div>
+
+            <!-- YouTube 链接 -->
+            <div class="tab-content" id="youtube-tab">
+                <div class="youtube-input">
+                    <input type="text" id="youtube-url"
+                           placeholder="粘贴 YouTube 视频链接，例如：https://www.youtube.com/watch?v=...">
+                    <button id="youtube-submit" class="btn btn-primary">提交</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 任务列表 -->
+        <section class="tasks-section">
+            <h2>处理任务</h2>
+            <div class="tasks-list" id="tasks-list">
+                <div class="empty-state">
+                    <p>暂无任务，请上传学习资料开始</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果预览弹窗 -->
+        <div class="modal" id="preview-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">预览</h3>
+                    <button class="close-btn" id="close-modal">&times;</button>
+                </div>
+                <div class="modal-tabs">
+                    <button class="modal-tab-btn active" data-content="summary">学习笔记</button>
+                    <button class="modal-tab-btn" data-content="mindmap">思维导图</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-tab-content active" id="summary-content">
+                        <div class="content-actions">
+                            <button class="btn btn-small" id="copy-summary">复制内容</button>
+                            <button class="btn btn-small" id="download-summary">下载文件</button>
+                        </div>
+                        <div class="markdown-content" id="summary-preview"></div>
+                    </div>
+                    <div class="modal-tab-content" id="mindmap-content">
+                        <div class="content-actions">
+                            <button class="btn btn-small" id="copy-mindmap">复制代码</button>
+                            <button class="btn btn-small" id="download-mindmap">下载文件</button>
+                        </div>
+                        <div class="mindmap-container" id="mindmap-preview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
